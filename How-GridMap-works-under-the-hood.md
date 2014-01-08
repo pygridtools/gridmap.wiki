@@ -8,7 +8,7 @@ To run a function on a bunch of arguments using GridMap, you either use the `gri
     2.  Request the job's function, and its input from the `JobMonitor`, which are sent as bz2-compressed pickles.
     3.  Spawn a separate heartbeat process that repeatedly monitors CPU/memory usage and reports those back to the `JobMonitor`.
     4.  Execute the function inside a `try/except` that catches all exceptions.
-    5.  Sends the return value of the function back to the `JobMonitor` as a bz2-compressed pickle. If the job encountered an exception, that is sent back to the `JobMonitor` considered the return value. The text of the stack track is also sent back to aid in debugging in these cases.
+    5.  Sends the return value of the function back to the `JobMonitor` as a bz2-compressed pickle. If the job encountered an exception, that is considered the return value. The text of the stack track is also sent back to aid in debugging in these cases.
     6.  Kill the heartbeat process after completion.
 3.  It waits until the `JobMonitor` has either received valid output from all of the jobs, or any one of the jobs has encountered an exception. If there was an exception, it is re-raised and all jobs are killed.
 4.  Tears down the `JobMonitor` (and its local heartbeat process) and returns the outputs from all the jobs in a list.

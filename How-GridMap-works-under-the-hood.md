@@ -5,7 +5,7 @@ To run a function on a bunch of arguments using GridMap, you either use the `gri
 1.  It launches creates a `JobMonitor` instance that uses 0MQ to communicate with the `heartbeat` and `runner` processes that will be running on the different machines. The `JobMonitor` keeps track of what the inputs and outputs are for all of the jobs, and kills/resubmits jobs that have stalled. It also sends error email reports when things go awry.
 2.  It submits a bunch of Grid Engine command-line jobs that call `python -m gridmap.runner HOME_ADDRESS JOB_PATH`, where `HOME_ADDRESS` is the URL of the 0MQ `JobMonitor` and `JOB_PATH` is the path to the module that the job's function belongs to. When these jobs gets executed on the cluster, they:
     1.  Immediately add `JOB_PATH` to `sys.path`
-    2.  Request the job's function, and its input from the `JobMonitor`, which are sent as bz2-compressed pickles.
+    2.  Request the job's function and input from the `JobMonitor`, which are sent as bz2-compressed pickles.
     3.  Spawn a separate heartbeat process that repeatedly monitors CPU/memory usage and reports those back to the `JobMonitor`.
     4.  Execute the function inside a `try/except` that catches all exceptions.
     5.  Sends the return value of the function back to the `JobMonitor` as a bz2-compressed pickle. If the job encountered an exception, that is considered the return value. The text of the stack track is also sent back to aid in debugging in these cases.

@@ -1,1 +1,1 @@
-Welcome to the gridmap wiki!
+* [[How GridMap works under the hood]]
